@@ -1,16 +1,13 @@
 ---
-title: Security Lab - ARP Cache Poisoning with Ettercap
+title: 'Security Lab - ARP Cache Poisoning with Ettercap'
 pubDate: 2026-11-05
-description: A lab exploring ARP cache poisoning with Ettercap across three VirtualBox VMs (Kali, Ubuntu, pfSense), using Wireshark to capture the attack.
-author: Andrew Sabourin
+description: 'A lab exploring ARP cache poisoning with Ettercap across three VirtualBox VMs (Kali, Ubuntu, pfSense), using Wireshark to capture the attack.'
+author: 'Andrew Sabourin'
 image: ettercap.png
-src: ../assets/lab-1/ettercap.png
-alt: Ettercap GUI
+src: "../assets/lab-1/ettercap.png"
+alt: 'Ettercap GUI'
 tags:
-  - Networking
-  - Cybersecurity
-  - HomeLab
-cover: "[[ettercap.png]]"
+["Networking", "Cybersecurity", "HomeLab", "VirtualBox", "ARP Cache Poisoning", "Ettercap", "Wireshark"]
 ---
 
 # Adversary-in-the-Middle: ARP Cache Poisoning
