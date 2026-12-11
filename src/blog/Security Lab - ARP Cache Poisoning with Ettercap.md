@@ -1,13 +1,12 @@
 ---
-title: 'Security Lab - ARP Cache Poisoning with Ettercap'
+title: "Security Lab - ARP Cache Poisoning with Ettercap"
 pubDate: 2026-11-05
-description: 'A lab exploring ARP cache poisoning with Ettercap across three VirtualBox VMs (Kali, Ubuntu, pfSense), using Wireshark to capture the attack.'
-author: 'Andrew Sabourin'
-image: ettercap.png
-src: "../assets/lab-1/ettercap.png"
-alt: 'Ettercap GUI'
-tags:
-["Networking", "Cybersecurity", "HomeLab", "VirtualBox", "ARP Cache Poisoning", "Ettercap", "Wireshark"]
+description: "A lab exploring ARP cache poisoning with Ettercap across three VirtualBox VMs (Kali, Ubuntu, pfSense), using Wireshark to capture the attack."
+author: "Andrew Sabourin"
+image:
+  src: "../assets/lab-1/ettercap.png"
+  alt: "Ettercap GUI"
+tags: ["Networking", "Cybersecurity", "HomeLab", "VirtualBox", "ARP Cache Poisoning", "Ettercap", "Wireshark"]
 ---
 
 # Adversary-in-the-Middle: ARP Cache Poisoning
@@ -50,7 +49,7 @@ VirtualBox setup includes:
 ### Commands and Scripts
 
 - `ip addr`
-- `arp -a` ==🟡Needs to install `net-tools`==
+- `arp -a` <p class="bg-yellow-200/60 w-fit">Needs to install `net-tools` on Ubuntu Desktop</p>
 - `nmap -sn [sub-net]`
 
 ### Predictions : Outcomes and Observations

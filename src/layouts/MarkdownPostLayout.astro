@@ -12,55 +12,49 @@ const pubDate = frontmatter?.pubDate ? new Date(frontmatter.pubDate) : null;
 
 <BaseLayout pageTitle={frontmatter?.title ?? "Blog"}>
   <!-- Render Image only when present to avoid runtime errors -->
-  {
-    frontmatter?.image?.src ? (
+  <div class="ml-25 p-2 w-fit rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+    {frontmatter?.image?.src ? (
       <Image
         class="card-image"
         src={frontmatter.image.src}
-        width={200}
-        height={120}
+        width={820}
+        height={420}
         alt={frontmatter.image.alt ?? frontmatter.title ?? ""}
       />
     ) : (
       "Image Broken or Missing"
-    )
-  }
+    )}
+  </div>
 
-  <div class="m-2 p-2 w-50 rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+  <div class="m-2 p-2 w-fit rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
     <!-- Show formatted date if available -->
     <p>{pubDate ? pubDate.toLocaleDateString() : ""}</p>
 
     <!-- Optional description and author -->
-    {
-      frontmatter?.description ? (
-        <p>
-          <em>{frontmatter.description}</em>
-        </p>
-      ) : null
-    }
-    {
-      frontmatter?.author ? (
-        <p class="text-(--void)">Written by: {frontmatter.author}</p>
-      ) : (
-        "Broken or Missing"
-      )
-    }
+    {frontmatter?.description ? (
+      <p>
+        <em>{frontmatter.description}</em>
+      </p>
+    ) : null}
+    {frontmatter?.author ? (
+      <p class="text-(--void)">Written by: {frontmatter.author}</p>
+    ) : (
+      "Broken or Missing"
+    )}
   </div>
 
   <!-- Tags: render only when an array with items exists -->
-  {
-    Array.isArray(frontmatter?.tags) && frontmatter.tags.length ? (
-      <div class="m-2 p-2 rounded-lg w-50 shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
-        {frontmatter.tags.map((tag: string) => (
-          <p class="text-xl text-(--primary)">
-            <a href={`/tags/${tag}`}>{tag}</a>
-          </p>
-        ))}
-      </div>
-    ) : (
-      "No tags available"
-    )
-  }
+  {Array.isArray(frontmatter?.tags) && frontmatter.tags.length ? (
+    <div class="m-2 p-2 rounded-lg w-50 shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+      {frontmatter.tags.map((tag: string) => (
+        <p class="text-xl text-(--primary)">
+          <a href={`/tags/${tag}`}>{tag}</a>
+        </p>
+      ))}
+    </div>
+  ) : (
+    "No tags available"
+  )}
 
   <slot />
 </BaseLayout>
