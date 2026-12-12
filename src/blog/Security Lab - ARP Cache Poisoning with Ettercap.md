@@ -1,6 +1,6 @@
 ---
 title: "Security Lab - ARP Cache Poisoning with Ettercap"
-pubDate: 2026-11-05
+pubDate: 2026-12-12
 description: "A lab exploring ARP cache poisoning with Ettercap across three VirtualBox VMs (Kali, Ubuntu, pfSense), using Wireshark to capture the attack."
 author: "Andrew Sabourin"
 image:
