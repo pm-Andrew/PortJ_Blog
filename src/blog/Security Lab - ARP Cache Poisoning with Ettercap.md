@@ -49,7 +49,7 @@ VirtualBox setup includes:
 ### Commands and Scripts
 
 - `ip addr`
-- `arp -a` <p class="bg-yellow-200/60 w-fit">Needs to install `net-tools` on Ubuntu Desktop</p>
+- `arp -a` Needs to install `net-tools` on Ubuntu Desktop
 - `nmap -sn [sub-net]`
 
 ### Predictions : Outcomes and Observations
@@ -68,7 +68,7 @@ VirtualBox setup includes:
 Once all three are up and running log in to the Kali and Ubuntu boxes.
 **Kali:** start up the terminal, Wireshark, and Mousepad (txt file).
 
-![[../assets/lab-1/kali_Step1.png]]
+![Kali setup showing terminal and Wireshark](../assets/lab-1/kali_Step1.png)
 
 > Left Mousepad, with terminal overlapping Wireshark
 
@@ -78,13 +78,11 @@ In the terminal, run `ip addr` grab the MAC and IP of `eth0` (`link/ether` and `
 In the terminal, run `ip addr` note IP and MAC.
 Then run `arp -a` to check the ARP cache and confirm it has an entry for pfSense.
 
-![[../assets/lab-1/deskUbun_Step1.png]]
+![Ubuntu terminal](../assets/lab-1/deskUbun_Step1.png)
 
 > Ubuntu terminal
 
-> [!note]
-> `net-tools` needs to be installed for `arp -a` on Ubuntu Desktop.
-> Pay attention to pfSense's MAC and IP.
+> **Note:** `net-tools` needs to be installed for `arp -a` on Ubuntu Desktop. Pay attention to pfSense's MAC and IP.
 
 #### Recon - `nmap`
 
@@ -95,26 +93,23 @@ You now have what you need to run `nmap` from the `ip addr` output. If the gatew
 - `nmap -sn [Subnet CIDR]` — confirm victim and pfSense visible
 - `arp -a` — grab/confirm MACs
 
-![[../assets/lab-1/kali_Step2.png]]
+![Kali desktop](../assets/lab-1/kali_Step2.png)
 
 > Mousepad capturing output from terminal.
 
-> [!tip]
-> I've been copying and pasting command outputs in a Mousepad `.txt` file, this just helps with keeping track of IPs and MAC, and the ability to edit the text how I see fit.
+> **Tip:** I've been copying and pasting command outputs in a Mousepad `.txt` file, this just helps with keeping track of IPs and MAC, and the ability to edit the text how I see fit.
 
 #### The Attack
 
 **ettercap - GUI**
 
-![[../assets/lab-1/ettercap.png]]
+![Ettercap startup page](../assets/lab-1/ettercap.png)
 
 > _ettercap_ startup page
 
-> [!info]
-> **Ettercap** is a comprehensive suite for AITM attacks and live connection sniffing. It features sniffing of live connections, content filtering on the fly and many other interesting tricks. It supports active and passive dissection of many protocols and includes many features for network and host analysis.
+> **Ettercap:** Ettercap is a comprehensive suite for AITM attacks and live connection sniffing. It features sniffing of live connections, content filtering on the fly and many other interesting tricks. It supports active and passive dissection of many protocols and includes many features for network and host analysis.
 
-> [!important]
-> **Start a Wireshark Capture**
+> **Important:** Start a Wireshark Capture
 
 Start up ettercap, no need to change setup - just click the _check_ to start, it's top-right next to the three vertical dots.
 
@@ -122,27 +117,27 @@ Start up ettercap, no need to change setup - just click the _check_ to start, it
 
 2. Now, click the server button to the right of the magnifying glass, click an IP, and assign it as Target 1 using Add to Target 1, do the same for the other IP. These are the IPs for the router and desktop boxes.
 
-![[../assets/lab-1/etter_ATTCK.png]]
+![Captured hosts in Ettercap with packets captured in Wireshark](../assets/lab-1/etter_ATTCK.png)
 
 > Captured hosts on _ettercap_ with packets captured on Wireshark
 
 3. Once targets are assigned, stop the current Wireshark capture, save it, and start a new capture, since _ettercap_ is now sending out ARP packets that will show up in Wireshark.
 4. Now, click the global button for a dropdown of AITM attacks, pick ARP poisoning, once at the option window just click 'OK' and watch Wireshark light up. Congrats, an ARP cache poisoning AITM attack has been executed.
 
-![[../assets/lab-1/etter_setupATTCK.png]]
+![Ettercap global button dropdown menu](../assets/lab-1/etter_setupATTCK.png)
 
 > _ettercap_ global button dropdown menu
 
-![[../assets/lab-1/etter_poisonOptions.png]]
+![Ettercap ARP poisoning options](../assets/lab-1/etter_poisonOptions.png)
 
 > Option window of how attack is to be ran.
 
 Going back to the Ubuntu Desktop's terminal and running `arp -a` a few times, you can see ettercap has changed the MAC address while the attack is underway. The nice part is that _ettercap_ let me stop the attack easily, which helps preserve the VMs if you haven't taken a snapshot.
 
-![[../assets/lab-1/attack_unresolved.png]]
+![Ubuntu ARP cache before and during the attack](../assets/lab-1/attack_unresolved.png)
 
 > Ubuntu terminal showing before and during attack, note the red boxes.
 
-![[../assets/lab-1/attack.png]]
+![Ettercap after stopping the attack](../assets/lab-1/attack.png)
 
 > _ettercap_ after attack stops and resolves what it poisoned.
