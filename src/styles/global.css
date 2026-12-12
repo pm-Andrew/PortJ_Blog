@@ -42,6 +42,37 @@
   --sidebar-border: rgba(203, 41, 40, 0.18);
   --sidebar-ring: #cb2928;
 }
+:root.dark {
+  --background: var(--sumi-black);
+  --foreground: var(--paper-white);
+  --card: #0d0d0d;
+  --card-foreground: #f3f5f8;
+  --popover: #0d0d0d;
+  --popover-foreground: #f3f5f8;
+  --primary: var(--tengu-red);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mountain-navy);
+  --secondary-foreground: #ffffff;
+  --muted: var(--mist);
+  --muted-foreground: #5c5c6e;
+  --accent: var(--deep-lacquer);
+  --accent-foreground: #ffffff;
+  --destructive: var(--void);
+  --destructive-foreground: #ffffff;
+  --border: var(--paper-white);
+  --input: rgba(203, 41, 40, 0.12);
+  --input-background: var(--mist);
+  --switch-background: var(--mist);
+  --ring: var(--tengu-red);
+  --sidebar: #0d0d0d;
+  --sidebar-foreground: #f3f5f8;
+  --sidebar-primary: #cb2928;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--mist);
+  --sidebar-accent-foreground: #f3f5f8;
+  --sidebar-border: rgba(203, 41, 40, 0.18);
+  --sidebar-ring: #cb2928;
+}
 
 html {
   font-family: sans-serif;
