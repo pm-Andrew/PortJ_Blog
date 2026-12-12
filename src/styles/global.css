@@ -63,6 +63,8 @@
   --input: rgba(203, 41, 40, 0.12);
   --input-background: var(--mist);
   --switch-background: var(--mist);
+  --blockquote-background: var(--night-indigo);
+  --code-text: var(--tengu-red);
   --ring: var(--tengu-red);
   --sidebar: #0d0d0d;
   --sidebar-foreground: #f3f5f8;
@@ -84,4 +86,134 @@ html {
 
 a {
   transition: color 200ms ease-out, background-color 200ms ease-out;
+}
+
+.markdown-content {
+  line-height: 1.75;
+  font-size: 1.5rem;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.markdown-content h1 {
+  padding-bottom: 0.05em;
+  font-size: 2.25rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--border);
+  width: fit-content;
+}
+
+.markdown-content h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.75rem;
+  font-weight: 750;
+}
+
+.markdown-content h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.markdown-content h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.markdown-content p {
+  margin: 0.75em 0;
+}
+
+.markdown-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  display: flex;
+  flex-direction: column;
+  margin: 0.75em 0 0.75em 1.5em;
+  padding-left: 0.5em;
+}
+
+.markdown-content ul {
+  list-style: disc;
+}
+
+.markdown-content ol {
+  list-style: decimal;
+}
+
+.markdown-content ul ul,
+.markdown-content ol ol,
+.markdown-content ul ol,
+.markdown-content ol ul {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.markdown-content li {
+  margin: 0.25em 0;
+  padding-left: 0.25em;
+}
+
+.markdown-content blockquote {
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border-left: 4px solid var(--primary);
+  background: var(--blockquote-background);
+  color: var(--foreground);
+}
+
+.markdown-content blockquote p {
+  margin: 0;
+}
+
+.markdown-content code {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.15em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--code-text);
+
+}
+
+.markdown-content pre {
+  overflow-x: auto;
+  margin: 1em 0;
+  border-radius: 0.5rem;
+  background: var(--sumi-black);
+  padding: 1em;
+  color: var(--paper-white);
+}
+
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--code-text);
+}
+
+.markdown-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(13, 13, 13, 0.12);
+}
+
+.markdown-content strong {
+  font-weight: 800;
 }
