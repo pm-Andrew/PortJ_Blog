@@ -78,4 +78,21 @@ const { data } = post;
     margin-top: 0.5rem;
     color: #333;
   }
+
+  @media (max-width: 40rem) {
+    .card-link {
+      flex-direction: column;
+    }
+
+    .card-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 3;
+    }
+
+    .card-body {
+      min-width: 0;
+    }
+  }
 </style>

@@ -31,20 +31,21 @@ const pageTitle = "Blog";
   <!-- Featured section: show the most recent post in a larger format -->
   {
     featured ? (
-      <section class="m-2 p-4 rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+      <section class="m-2 p-2 sm:p-4 rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
         <a
-          class="flex flex-col md:flex-row gap-4 rounded-lg p-4 m-4 hover:underline"
+          class="flex flex-col md:flex-row gap-4 rounded-lg p-2 sm:p-4 m-0 sm:m-4 hover:underline"
           href={`/posts/${featured.id}/`}
         >
           {featured.data.image && (
             <Image
+              class="h-auto max-w-full"
               width={250}
               height={200}
               src={featured.data.image.src}
               alt={featured.data.image.alt ?? ""}
             />
           )}
-          <div class="p-4 m-4 items-start justify-start rounded-lg">
+          <div class="p-2 sm:p-4 m-0 sm:m-4 items-start justify-start rounded-lg">
             <h3>{featured.data?.title}</h3>
             {featured.data?.pubDate ? (
               <p class="date">
