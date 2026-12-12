@@ -12,10 +12,10 @@ const pubDate = frontmatter?.pubDate ? new Date(frontmatter.pubDate) : null;
 
 <BaseLayout pageTitle={frontmatter?.title ?? "Blog"}>
   <!-- Render Image only when present to avoid runtime errors -->
-  <div class="ml-25 p-2 w-fit rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+  <div class="mx-auto my-2 w-full max-w-5xl p-2 rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
     {frontmatter?.image?.src ? (
       <Image
-        class="card-image"
+        class="block h-auto w-full max-w-full rounded-lg"
         src={frontmatter.image.src}
         width={820}
         height={420}
@@ -26,7 +26,7 @@ const pubDate = frontmatter?.pubDate ? new Date(frontmatter.pubDate) : null;
     )}
   </div>
 
-  <div class="m-2 p-2 w-fit rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
+  <div class="mx-auto my-2 w-full max-w-5xl p-2 rounded-lg shadow-[0_2px_8px_rgba(13,13,13,0.05)]">
     <!-- Show formatted date if available -->
     <p>{pubDate ? pubDate.toLocaleDateString() : ""}</p>
 

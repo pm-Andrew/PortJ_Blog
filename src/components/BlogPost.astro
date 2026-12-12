@@ -10,7 +10,7 @@ const posts = (await getCollection("blog")).sort(
 // Each BlogCard links to the generated post page and owns the single-post preview markup.
 ---
 
-<section class="m-8 p-2 text-(--sumi-black) font-bold font-mono">
+<section class="m-4 sm:m-8 p-2 text-(--sumi-black) font-bold font-mono">
   <ul>
     {posts.map((post) => <BlogCard post={post} />)}
   </ul>
