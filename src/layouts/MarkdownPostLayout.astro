@@ -13,7 +13,7 @@ const pubDate = frontmatter?.pubDate ? new Date(frontmatter.pubDate) : null;
 <BaseLayout pageTitle={frontmatter?.title ?? "Blog"}>
   <!-- Render Image only when present to avoid runtime errors -->
   <div class="mx-auto my-2 w-full max-w-5xl p-6 bg-gradient-to-b from-(--mountain-navy) to-(--night-indigo) rounded-lg">
-      <div class="mx-auto my-2 w-full max-w-5xl p-2">
+      <div class="mx-auto my-3 px-2 w-full max-w-5xl p-2">
     {frontmatter?.image?.src ? (
       <Image
         class="block h-auto w-full max-w-full rounded-lg shadow-(var(--mountain-navy) 0px 2px 8px)"
@@ -25,18 +25,18 @@ const pubDate = frontmatter?.pubDate ? new Date(frontmatter.pubDate) : null;
     ) : (
       "Image Broken or Missing"
     )}
-  </div>
+      </div>
     <!-- Show formatted date if available -->
     <p>{pubDate ? pubDate.toLocaleDateString() : ""}</p>
 
     <!-- Optional description and author -->
-    {frontmatter?.description ? (
+    <!-- {frontmatter?.description ? (
       <p>
         <em>{frontmatter.description}</em>
       </p>
-    ) : null}
+    ) : null} -->
     {frontmatter?.author ? (
-      <p class="text-(--void)">Written by: {frontmatter.author}</p>
+      <p class="text-(--void) text-lg font-semibold">Written by: {frontmatter.author}</p>
     ) : (
       "Broken or Missing"
     )}

@@ -84,7 +84,7 @@ Then run `arp -a` to check the ARP cache and confirm it has an entry for pfSense
 
 > **Note:** `net-tools` needs to be installed for `arp -a` on Ubuntu Desktop. Pay attention to pfSense's MAC and IP.
 
-#### Recon - `nmap`
+#### **Recon** - `nmap`
 
 You now have what you need to run `nmap` from the `ip addr` output. If the gateway isn't obvious, it usually ends in `.1.1` or `.0.1`; `ip addr` also gives you the subnet. In this case, the subnet is `192.168.1.0/24`. The steps below could also be done in the opposite order.
 
